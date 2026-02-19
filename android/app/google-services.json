@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "483137593963",
+    "project_id": "supercycle-trader",
+    "storage_bucket": "supercycle-trader.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:483137593963:android:e6a12f5610195863a6472e",
+        "android_client_info": {
+          "package_name": "com.bookly.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "483137593963-bn4qdn41enmatsm2fagjbjfiooqbqdan.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bookly.app",
+            "certificate_hash": "cec102310ae44b36307fbefb88219a1e7637e3c0"
+          }
+        },
+        {
+          "client_id": "483137593963-2btes15q2vt9qmbve8f47l73qaf4v654.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLmErHGGSMUMrSpzATrChQWZRe5aAQ4m8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "483137593963-2btes15q2vt9qmbve8f47l73qaf4v654.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "483137593963-k3jua98runf5m367ulv7pk29dkjhbbfa.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.supercycle.trader"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
