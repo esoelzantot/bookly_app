@@ -1,3 +1,4 @@
+import 'package:bookly/Features/home/domain/entities/book_entity.dart';
 import 'package:bookly/constants.dart';
 import 'package:bookly/core/enums/hive_enums.dart';
 import 'package:bookly/core/utils/app_router.dart';
@@ -5,11 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive/hive.dart';
 import 'package:path_provider/path_provider.dart';
-
-Box? books;
-CollectionBox? booksBox;
-CollectionBox? notesBox;
-BoxCollection? collection;
 
 Future<Box> openHiveBox({required String name}) async {
   if (!Hive.isBoxOpen(HiveEnums.BOOKS_BOX)) {
@@ -27,12 +23,12 @@ Future<BoxCollection> openHiveCollection({required Set<String> box}) async {
 }
 
 Future<void> hiveSetup() async {
-  // booksBox = await openHiveBox(name: HiveEnums.BOOKS_BOX) as Box?;
-  collection =
-      await openHiveCollection(box: {HiveEnums.BOOKS_BOX, HiveEnums.NOTES_BOX});
+  // registering adapters
+  Hive.registerAdapter(BookEntityAdapter());
 
-  booksBox = await collection?.openBox(HiveEnums.BOOKS_BOX);
-  notesBox = await collection?.openBox(HiveEnums.NOTES_BOX);
+  // opening boxes
+  await Hive.openBox<BookEntity>(HiveEnums.FEATURED_BOOKS_BOX);
+  await Hive.openBox<BookEntity>(HiveEnums.NEWEST_BOOKS_BOX);
 }
 
 void main() async {
