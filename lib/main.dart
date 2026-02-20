@@ -4,7 +4,7 @@ import 'package:bookly/core/enums/hive_enums.dart';
 import 'package:bookly/core/utils/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:path_provider/path_provider.dart';
 
 Future<Box> openHiveBox({required String name}) async {
@@ -23,6 +23,9 @@ Future<BoxCollection> openHiveCollection({required Set<String> box}) async {
 }
 
 Future<void> hiveSetup() async {
+  // initializing hive
+  await Hive.initFlutter();
+
   // registering adapters
   Hive.registerAdapter(BookEntityAdapter());
 
