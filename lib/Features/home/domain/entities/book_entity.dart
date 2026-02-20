@@ -1,4 +1,5 @@
 class BookEntity {
+  final String bookId;
   final String title;
   final String author;
   final String image;
@@ -6,6 +7,7 @@ class BookEntity {
   final num price;
 
   BookEntity({
+    required this.bookId,
     required this.title,
     required this.author,
     required this.image,
