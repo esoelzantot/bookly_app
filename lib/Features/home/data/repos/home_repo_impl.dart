@@ -2,8 +2,9 @@ import 'package:bookly/Features/home/data/data_sources/local/home_local_data_sou
 import 'package:bookly/Features/home/data/data_sources/remote/home_remote_data_source_impl.dart';
 import 'package:bookly/Features/home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/home/domain/repos/home_repo.dart';
-import 'package:bookly/core/helpers/failure.dart';
+import 'package:bookly/core/errors/failure.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 
 class HomeRepoImpl extends HomeRepo {
   final HomeRemoteDataSourceImpl remote;
@@ -22,8 +23,10 @@ class HomeRepoImpl extends HomeRepo {
         List<BookEntity> remoteBooks = await remote.getFeaturedBooks();
         return right(remoteBooks);
       }
+    } on DioException catch (e) {
+      return left(ServerFailure.fromDioError(e));
     } catch (e) {
-      return left(Failure(e.toString()));
+      return left(ServerFailure(e.toString(), 400));
     }
   }
 
@@ -38,8 +41,10 @@ class HomeRepoImpl extends HomeRepo {
         List<BookEntity> remoteBooks = await remote.getNewestBooks();
         return right(remoteBooks);
       }
+    } on DioException catch (e) {
+      return left(ServerFailure.fromDioError(e));
     } catch (e) {
-      return left(Failure(e.toString()));
+      return left(ServerFailure(e.toString(), 400));
     }
   }
 }
