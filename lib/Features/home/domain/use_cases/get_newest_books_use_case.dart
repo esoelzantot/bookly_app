@@ -4,14 +4,14 @@ import 'package:bookly/core/errors/failure.dart';
 import 'package:bookly/core/utils/use_case.dart';
 import 'package:dartz/dartz.dart';
 
-class FetchFeaturedBooksUseCase extends UseCase<List<BookEntity>, void> {
+class GetNewestBooksUseCase extends UseCase<List<BookEntity>, void> {
   final HomeRepo repo;
 
-  FetchFeaturedBooksUseCase(this.repo);
+  GetNewestBooksUseCase(this.repo);
 
   @override
   Future<Either<Failure, List<BookEntity>>> call([void params]) async {
     // TODO: implement call
-    return await repo.getFeaturedBooks();
+    return await repo.getNewestBooks();
   }
 }

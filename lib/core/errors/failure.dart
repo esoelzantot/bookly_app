@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 
 abstract class Failure {
-  final String errMessage;
+  final String message;
   final int statusCode;
 
-  const Failure(this.errMessage, this.statusCode);
+  const Failure(this.message, this.statusCode);
 }
 
 class ServerFailure extends Failure {
-  ServerFailure(super.errMessage, super.statusCode);
+  ServerFailure(super.message, super.statusCode);
 
   factory ServerFailure.fromDioError(DioException dioError) {
     switch (dioError.type) {
