@@ -7,7 +7,7 @@ import 'package:dartz/dartz.dart';
 class GetNewestBooksUseCase extends UseCase<List<BookEntity>, void> {
   final HomeRepo repo;
 
-  GetNewestBooksUseCase(this.repo);
+  GetNewestBooksUseCase({required this.repo});
 
   @override
   Future<Either<Failure, List<BookEntity>>> call([void params]) async {

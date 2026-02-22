@@ -13,14 +13,16 @@ class HomeRepoImpl extends HomeRepo {
   HomeRepoImpl({required this.remote, required this.local});
 
   @override
-  Future<Either<Failure, List<BookEntity>>> getFeaturedBooks() async {
+  Future<Either<Failure, List<BookEntity>>> getFeaturedBooks(
+      {int page = 0}) async {
     // TODO: implement getFeaturedBooks
     try {
-      List<BookEntity> localBooks = local.getFeaturedBooks();
+      List<BookEntity> localBooks = local.getFeaturedBooks(page: page);
       if (localBooks.isNotEmpty) {
         return right(localBooks);
       } else {
-        List<BookEntity> remoteBooks = await remote.getFeaturedBooks();
+        List<BookEntity> remoteBooks =
+            await remote.getFeaturedBooks(page: page);
         return right(remoteBooks);
       }
     } on DioException catch (e) {

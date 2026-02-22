@@ -4,10 +4,10 @@ import 'package:dio/dio.dart';
 class ApiServices {
   final Dio _dio = Dio(
     BaseOptions(
-      baseUrl: 'https://supercycle-api-995332059142.europe-west1.run.app',
-      connectTimeout: const Duration(seconds: 60),
-      receiveTimeout: const Duration(seconds: 60),
-      headers: {'Accept': 'application/json', 'lang': 'ar'},
+      baseUrl: 'https://www.googleapis.com/books/v1/',
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 30),
+      headers: {'Accept': 'application/json', 'lang': 'en'},
     ),
   );
 
@@ -15,9 +15,8 @@ class ApiServices {
   Options getDioOptions({bool isMultipart = false}) {
     return Options(
       headers: {
-        'Content-Type': isMultipart
-            ? 'multipart/form-data'
-            : 'application/json',
+        'Content-Type':
+            isMultipart ? 'multipart/form-data' : 'application/json',
       },
     );
   }

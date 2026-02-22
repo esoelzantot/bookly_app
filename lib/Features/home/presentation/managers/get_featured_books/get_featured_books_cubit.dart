@@ -13,11 +13,15 @@ class GetFeaturedBooksCubit extends Cubit<GetFeaturedBooksState> {
   GetFeaturedBooksCubit({required this.useCase})
       : super(GetFeaturedBooksInitial());
 
-  Future<void> getFeaturedBooks() async {
-    emit(GetFeaturedBooksLoading());
-    Either<Failure, List<BookEntity>> result = await useCase.call();
+  Future<void> getFeaturedBooks({int page = 0}) async {
+    (page == 0)
+        ? emit(GetFeaturedBooksLoading())
+        : emit(GetFeaturedBooksPaginationLoading());
+    Either<Failure, List<BookEntity>> result = await useCase.call(page);
     result.fold((failure) {
-      emit(GetFeaturedBooksFailure(message: failure.message));
+      (page == 0)
+          ? emit(GetFeaturedBooksFailure(message: failure.message))
+          : emit(GetFeaturedBooksPaginationFailure(message: failure.message));
     }, (books) {
       emit(GetFeaturedBooksSuccess(books: books));
     });

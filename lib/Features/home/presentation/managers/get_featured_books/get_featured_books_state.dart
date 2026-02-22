@@ -18,3 +18,12 @@ final class GetFeaturedBooksFailure extends GetFeaturedBooksState {
 
   GetFeaturedBooksFailure({required this.message});
 }
+
+// PAGINATION STATES
+final class GetFeaturedBooksPaginationLoading extends GetFeaturedBooksState {}
+
+final class GetFeaturedBooksPaginationFailure extends GetFeaturedBooksState {
+  final String message;
+
+  GetFeaturedBooksPaginationFailure({required this.message});
+}

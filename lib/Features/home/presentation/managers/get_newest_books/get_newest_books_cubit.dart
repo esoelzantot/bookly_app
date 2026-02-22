@@ -12,7 +12,7 @@ class GetNewestBooksCubit extends Cubit<GetNewestBooksState> {
 
   GetNewestBooksCubit({required this.useCase}) : super(GetNewestBooksInitial());
 
-  Future<void> getFeaturedBooks() async {
+  Future<void> getNewestBooks() async {
     emit(GetNewestBooksLoading());
     Either<Failure, List<BookEntity>> result = await useCase.call();
     result.fold((failure) {

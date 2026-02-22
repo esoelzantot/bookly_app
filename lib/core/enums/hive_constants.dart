@@ -1,4 +1,4 @@
-class HiveEnums {
+class HiveConstants {
   // COLLECTIONS
   static const String APP_COL = 'app_col';
 
@@ -11,4 +11,7 @@ class HiveEnums {
   // KEYS
   static const String NAME_KEY = 'name_key';
   static const String NOTE_KEY = 'note_key';
+
+  // PAGE SIZE
+  static const int PAGE_SIZE = 10;
 }

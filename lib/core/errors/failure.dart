@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 
 abstract class Failure {
@@ -50,6 +52,7 @@ class ServerFailure extends Failure {
 
   factory ServerFailure.fromResponse(int? statusCode, dynamic response) {
     final actualStatusCode = statusCode ?? 500;
+    log(response.toString());
 
     if (response is Map<String, dynamic>) {
       final errorMessage = response['message'] ?? 'Unknown error';
